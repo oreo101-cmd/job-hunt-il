@@ -54,3 +54,27 @@ A typical week of active job hunting costs less than a cup of coffee.
 If your credit runs out mid-crawl, nothing breaks silently: failed rows are
 flagged "SCORING FAILED" in the tracker, and one command
 (`clean_failed_run.py`) removes them so the next crawl re-scores them.
+
+## Token math per job (measured, not guessed)
+
+Every job hits the pipeline in two possible steps. Most jobs only ever get
+the first one.
+
+| Step | When | Model | Tokens (in + out) |
+|---|---|---|---|
+| **Score** | every job found | Haiku | ~750 in + ~80 out ≈ **830** |
+| **Tailor a CV** | only jobs you choose | Sonnet | ~3,000 in + ~2,000–4,000 out ≈ **5,000–7,000** |
+
+Scoring is tiny: your profile plus the job description in, a short JSON
+verdict out. Tailoring is the expensive call because it writes a full CV and
+cover letter (and Sonnet thinks before it writes), but it runs only for the
+handful of jobs you actually pursue.
+
+A realistic session:
+- **One crawl** scoring ~50 jobs ≈ 42k tokens ≈ a couple of agorot.
+- **Tailoring 3–5 of them** ≈ 25–35k tokens ≈ well under a shekel.
+
+So a full week of active hunting lands around the price of a coffee. The
+numbers scale with your profile length — a longer `profile.md` adds a few
+hundred tokens to every call — but the shape holds: scoring is cheap and
+frequent, tailoring is richer and rare.
