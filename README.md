@@ -88,6 +88,15 @@ pursue**. Everything mechanical belongs to Claude.
 To automate the daily brief without asking, see
 [docs/SCHEDULING.md](docs/SCHEDULING.md).
 
+## Privacy
+
+Your login, your browser, your files, your API key. The crawlers read job
+postings through your own logged-in session (never your messages, connections,
+or private data), everything stays local, and the only thing that leaves your
+machine is the job text plus your profile — sent to Anthropic's API, the same
+call you'd make using Claude by hand. Full details:
+[docs/PRIVACY.md](docs/PRIVACY.md).
+
 ## Honesty notes
 
 - Job boards change and fight automation; the crawlers are built
