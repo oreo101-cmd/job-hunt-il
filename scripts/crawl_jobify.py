@@ -97,7 +97,17 @@ Respond ONLY in this JSON format (no markdown, no commentary):
             raw = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
             raw = re.sub(r'^```(?:json)?\s*', '', raw)
             raw = re.sub(r'\s*```$', '', raw).strip()
-            return json.loads(raw)
+            parsed = json.loads(raw)
+            # A dict without "score" would fall through to the caller's
+            # .get("score", 0), silently scoring the job 0 and dropping it
+            # below the floor as if it were a bad match. Treat as a FAILURE
+            # at the floor instead, and log the shape so it's knowable.
+            if not isinstance(parsed, dict) or "score" not in parsed:
+                print(f"  !! malformed scoring response (no 'score'): {raw[:300]}")
+                return {"score": _CFG.get("min_score", 65),
+                        "strengths": "SCORING FAILED (malformed response) — rescore manually",
+                        "gaps": raw[:200]}
+            return parsed
         except Exception as e:
             last_err = str(e)[:80]
             time.sleep(2 * (attempt + 1))  # 2s, 4s, 6s backoff on transient errors
