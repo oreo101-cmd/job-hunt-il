@@ -7,7 +7,7 @@ not automatically after each crawl).
 Scans the tracker's Candidates sheet for rows the user has marked
 "Y" in the "Gen CV" column that haven't been processed yet (tracked via the
 "CV Folder" column), and for each one generates a complete application package:
-  job-hunt-26/<DD-MM-YYYY>/<Company>_<Role>/
+  <workdir>/<DD-MM-YYYY>/<Company>_<Role>/
     CV_<Name>.docx + .pdf
     Cover_Letter.docx + .pdf   (cover email opening + interview prep notes)
 
@@ -78,7 +78,7 @@ WRITING_RULES = """
   prose. Keep those as shown. Just keep em dashes out of anything you actually write as a sentence.
 """
 
-# Positioning guidance — mirrors job-hunt-26/positioning.md. Kept inline because
+# Positioning guidance — mirrors the user's positioning.md. Kept inline because
 # this script runs standalone (can't read CLAUDE.md). If positioning.md changes
 # materially, update this block too.
 # Framing comes from the user's positioning.md; fall back to a neutral rule.

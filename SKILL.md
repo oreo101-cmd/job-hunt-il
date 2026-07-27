@@ -151,7 +151,20 @@ saved into the application's folder:
   user if their own floor is below market. Board-listing "AI estimated"
   salary ranges are not employer data — say so.
 
-### brief — pipeline status
+### dashboard — the interactive page (preferred over `brief`)
+```
+python scripts/dashboard.py      # http://127.0.0.1:8765
+```
+Three sections matching the real pipeline stages: New candidates (triage, with
+a min-score slider), Ready to apply (packages written but not sent, amber after
+3 days), In play & stale (stale at 14-29 days, "likely ghosted" at 30+). Writes
+status changes straight to the tracker and runs the crawlers/generator/sync as
+subprocesses with live output. Binds 127.0.0.1 only. See docs/DASHBOARD.md.
+
+Tell the user to close Excel before it can write, and never to run two crawlers
+at once (each saves the whole workbook, so the second clobbers the first).
+
+### brief — pipeline status (terminal alternative)
 ```
 python scripts/sync_tracker.py    # promote Candidates → Applications first
 python scripts/brief.py           # then print the status brief

@@ -70,7 +70,18 @@ sign-off. You never edit a config file by hand.
 The full interview script is in [docs/ONBOARDING.md](docs/ONBOARDING.md) if
 you want to see what's coming.
 
-### 3. Then just talk
+### 3. Open the dashboard
+
+```bash
+python scripts/dashboard.py
+```
+
+http://127.0.0.1:8765 — your whole pipeline as a page you can act on: triage
+new finds, see which CV packages are written but unsent, chase stale
+applications, launch a crawl. Runs entirely on your machine, no account, no
+telemetry. Full tour: [docs/DASHBOARD.md](docs/DASHBOARD.md).
+
+### 4. Or just talk
 
 | You say | What happens |
 |---|---|

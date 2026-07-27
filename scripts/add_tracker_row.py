@@ -18,7 +18,7 @@ new_row.json format (all strings unless noted):
   "score": 85,                    // number
   "cv_path": "C:\\\\Users\\\\you\\\\my-job-hunt\\\\Acme_SC_Manager\\\\CV.pdf",
   "cl_path": "C:\\\\Users\\\\you\\\\my-job-hunt\\\\Acme_SC_Manager\\\\Cover_Letter.pdf",
-  "status": "Draft",              // Draft | Applied | Phone Screen | Interview | Offer | Withdrawn
+  "status": "Draft",              // Draft | Applied | Phone Screen | Interview | Offer | Rejected | Ghosted | Withdrawn
   "notes": ""
 }
 
@@ -44,7 +44,10 @@ TRACKER = _CFG["tracker"]
 ROW_FILE = os.path.join(_CFG["workdir"], "new_row.json")
 DONE_FILE = os.path.join(_CFG["workdir"], "last_row_added.json")
 
-VALID_STATUSES = {"Draft", "Applied", "Phone Screen", "Interview", "Offer", "Withdrawn", "Rejected"}
+# "Ghosted" = applied, never acknowledged at all. Terminal, like Rejected —
+# distinct because a rejection is an answer and being ghosted isn't.
+VALID_STATUSES = {"Draft", "Applied", "Phone Screen", "Interview", "Offer",
+                  "Withdrawn", "Rejected", "Ghosted"}
 
 
 def to_file_url(win_path):

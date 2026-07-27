@@ -30,5 +30,7 @@
   "scoring_model": "claude-haiku-4-5",
   "tailoring_model": "claude-sonnet-5",
   "role_keywords": [],
-  "_role_keywords_help": "Jobify360 only: keywords matched against role-tab titles on /myjobs (Hebrew or English). Empty = sensible operations/supply-chain defaults."
+  "_role_keywords_help": "Jobify360 only: keywords matched against role-tab titles on /myjobs (Hebrew or English). Empty = sensible operations/supply-chain defaults.",
+  "dashboard_port": 8765,
+  "_dashboard_port_help": "Local port for the dashboard (scripts/dashboard.py). Bound to 127.0.0.1 only; change if 8765 is taken."
 }
