@@ -393,7 +393,16 @@ async def scrape_jobify360(seen: set) -> list:
                 print(">>> Please log in in the Chrome window. The script will continue automatically.")
             await asyncio.sleep(5)
         else:
-            print(">>> Timed out waiting for login. Continuing anyway...")
+            print("\n" + "!" * 64)
+            print("!! LOGIN TIMEOUT — not logged in to Jobify360.")
+            print("!! NOTHING WAS SCRAPED. This is a FAILURE, not 'no jobs today'.")
+            print("!! Re-run and log in in the Chrome window when it opens.")
+            print("!" * 64 + "\n")
+            try:
+                await browser.close()
+            except Exception:
+                pass
+            sys.exit(2)
 
         await asyncio.sleep(2)
 

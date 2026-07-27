@@ -239,7 +239,16 @@ async def scrape_linkedin(searches: list, seen: set, max_per_search: int) -> lis
                 await page.wait_for_url("**/jobs/**", timeout=120000)
                 print(">>> Logged in. Continuing...")
             except Exception:
-                print(">>> Timeout waiting for login. Proceeding anyway...")
+                print("\n" + "!" * 64)
+                print("!! LOGIN TIMEOUT — not logged in to LinkedIn.")
+                print("!! NOTHING WAS SCRAPED. This is a FAILURE, not 'no jobs today'.")
+                print("!! Re-run and log in in the Chrome window when it opens.")
+                print("!" * 64 + "\n")
+                try:
+                    await browser.close()
+                except Exception:
+                    pass
+                sys.exit(2)
         await asyncio.sleep(2)
 
         for query, geo_or_loc, location_label in searches:
